@@ -36,7 +36,7 @@ The UCI data is complete, so to benchmark imputation we delete values in a way t
 
 1. Rank features by importance for default with a random forest (cross-checked against XGBoost) and keep those above 5% importance.
 2. Fit a logistic regression of default on the standardized features. Its fitted probability $\hat p_i$ serves as each borrower's propensity to have incomplete records.
-3. Rescale to a 5% target rate and delete each payment amount $\text{PAY\_AMT}_t$, $t = 1, \dots, 6$, independently with probability proportional to $\hat p_i$.
+3. Rescale to a 5% target rate, $p_i = 0.05 \, \hat p_i / \bar{\hat p}$, and delete each of the six payment amounts (`PAY_AMT1` to `PAY_AMT6`) independently with probability $p_i$. This gives patchy, cell-level gaps within a row.
 
 | | Value |
 |---|---|
